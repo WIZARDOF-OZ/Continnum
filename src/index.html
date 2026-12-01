@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Continuum — Cross-LLM Context Synthesizer &amp; Auto-Failover Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/theme.css" />
+</head>
+<body>
+  <!-- Full-bleed Three.js 3D Spatial Observatory -->
+  <canvas id="scene-canvas" aria-label="Continuum 3D Canonical Context Constellation"></canvas>
+
+  <!-- Minimal floating 3D stage telemetry + hover readout (left open stage) -->
+  <aside id="stage-hud" class="stage-hud" aria-label="Observatory Readouts">
+    <div class="stage-hud__meta">
+      <span class="stage-hud__eyebrow">CANONICAL OBSERVATORY</span>
+      <p id="stage-telemetry" class="stage-hud__counts">0 THREADS · 0 NODES</p>
+    </div>
+
+    <div id="stage-legend" class="stage-hud__legend" role="group" aria-label="Filter Constellation by Category">
+      <button class="legend-chip" type="button" data-cat="failed_approach"><span class="legend-chip__dot legend-chip__dot--avoid" aria-hidden="true"></span>Avoid</button>
+      <button class="legend-chip" type="button" data-cat="decision"><span class="legend-chip__dot legend-chip__dot--decision" aria-hidden="true"></span>Locked</button>
+      <button class="legend-chip" type="button" data-cat="fact"><span class="legend-chip__dot legend-chip__dot--fact" aria-hidden="true"></span>Fact</button>
+      <button class="legend-chip" type="button" data-cat="open_task"><span class="legend-chip__dot legend-chip__dot--open" aria-hidden="true"></span>Open</button>
+    </div>
+  </aside>
+
+  <!-- Floating 3D hover tooltip positioned dynamically near hovered constellation objects -->
+  <div id="scene-tooltip" class="scene-tooltip" role="tooltip" hidden></div>
+
+  <!-- Application HUD Grid: Top Telemetry Bar + Docked Right Workbench Rail -->
+  <div id="app" class="app-shell">
+    <header id="top-bar" class="top-bar">
+      <div class="top-bar__brand">
+        <span id="brand-mark" class="brand-mark" aria-hidden="true"></span>
+        <span class="wordmark">Continuum</span>
+        <span class="brand-tag">INSTRUMENT</span>
+      </div>
+
+      <nav class="top-bar__nav" aria-label="Workspace Sections">
+        <button class="tab-btn active" data-tab="import" type="button">
+          <span class="tab-btn__icon" data-icon="import" aria-hidden="true"></span>
+          <span class="tab-btn__label">Import</span>
+          <span class="tab-btn__count" data-count-for="import">0</span>
+        </button>
+        <button class="tab-btn" data-tab="memory" type="button">
+          <span class="tab-btn__icon" data-icon="memory" aria-hidden="true"></span>
+          <span class="tab-btn__label">Memory</span>
+          <span class="tab-btn__count" data-count-for="memory">0</span>
+        </button>
+        <button class="tab-btn" data-tab="chat" type="button">
+          <span class="tab-btn__icon" data-icon="chat" aria-hidden="true"></span>
+          <span class="tab-btn__label">Chat</span>
+          <span class="tab-btn__count" data-count-for="chat">0</span>
+        </button>
+        <button class="tab-btn" data-tab="handoff" type="button">
+          <span class="tab-btn__icon" data-icon="handoff" aria-hidden="true"></span>
+          <span class="tab-btn__label">Handoff</span>
+        </button>
+      </nav>
+
+      <div class="top-bar__actions">
+        <button id="reset-camera-btn" class="icon-btn" type="button" title="Reset 3D observatory camera" aria-label="Reset 3D observatory camera"></button>
+        <button id="dock-toggle" class="btn btn--ghost dock-toggle-btn" type="button" aria-label="Toggle workspace rail (H)" aria-expanded="true" aria-controls="workspace-dock">
+          <span class="dock__toggle-icon" aria-hidden="true"></span>
+          <span class="dock__toggle-label">Hide</span>
+          <kbd class="kbd-hint">H</kbd>
+        </button>
+        <button id="synthesize-btn" class="btn btn--primary" type="button">
+          <span class="btn__icon" aria-hidden="true"></span>
+          <span class="btn__label">Synthesize</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-height Right-Side Docked Precision Workbench (responsive sheet on narrow screens) -->
+    <main id="workspace-dock" class="dock" aria-label="Continuum Workspace">
+      <button id="dock-handle" class="dock__handle" type="button" aria-label="Toggle workspace sheet size"></button>
+      <div class="dock__content">
+        <section id="panel-import" class="panel active" aria-label="Import Hub"></section>
+        <section id="panel-memory" class="panel" aria-label="Canonical Memory"></section>
+        <section id="panel-chat" class="panel" aria-label="Chat Failover Console"></section>
+        <section id="panel-handoff" class="panel" aria-label="Handoff Compiler"></section>
+      </div>
+    </main>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
