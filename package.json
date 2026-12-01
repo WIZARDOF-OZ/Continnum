@@ -1,0 +1,35 @@
+{
+  "name": "continuum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-Key Spatial Cross-LLM Context Synthesizer & Auto-Failover Workspace",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "llm",
+    "context-management",
+    "chatgpt",
+    "claude",
+    "gemini",
+    "threejs",
+    "failover"
+  ],
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js --prod",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.29.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,29 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+
+# Secrets & local environment overrides (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Generated media, scratch files, and logs not needed by app runtime
+*.mp4
+*.mov
+*.avi
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+.cache/
+tmp/
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
