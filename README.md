@@ -2,26 +2,28 @@
 
 **Continuum** is a cross-LLM context synthesizer, 3D memory observatory, and automatic failover workspace. It stops "AI amnesia" and rate-limit interruptions when you switch between **ChatGPT**, **Claude**, **Gemini**, or local models during a long project.
 
-Instead of re-explaining your entire problem or watching a new model repeat something that already failed, Continuum turns long chat transcripts into one clean memory list—and works **with or without paid API keys**.
+Instead of re-explaining your entire problem or watching a new model repeat something that already failed, Continuum turns long chat transcripts into one clean memory list and works **with or without paid API keys**.
 
 ---
 
 ## Why Continuum Exists (What It Does)
 
 When you debug code or plan a system across multiple AI assistants:
+
 1. You hit message caps or `429` rate limits on one AI and move to another.
-2. You paste 2,000+ lines of raw conversation—or re-type your setup from memory.
+2. You paste 2,000+ lines of raw conversation, or re-type your setup from memory.
 3. The new AI suggests the exact broken fix you already tested two hours ago.
 
 **Continuum solves this in four steps:**
+
 1. **Import**: Drop exported chats from ChatGPT (`conversations.json`), Claude (`.json`), Gemini Takeout, raw Markdown/text, or capture active web chats with the built-in browser extension bundle (**Grabber .zip**).
-2. **Synthesize**: Extract four kinds of structured memory nodes from noisy chat logs—either via Gemini (`POST /api/synthesize`) or 100% offline in your browser using the keyless **Local Rule Extractor**:
-   - **Avoid (`failed_approach`)** — things already tried that failed (prevents repeating mistakes)
-   - **Locked (`decision`)** — confirmed architectural or product choices
-   - **Fact (`fact`)** — verified constraints, stack details, and root causes
-   - **Open (`open_task`)** — remaining next steps and TODOs
+2. **Synthesize**: Extract four kinds of structured memory nodes from noisy chat logs, either via Gemini (`POST /api/synthesize`) or 100% offline in your browser using the keyless **Local Rule Extractor**:
+   - **Avoid (`failed_approach`)**: things already tried that failed (prevents repeating mistakes)
+   - **Locked (`decision`)**: confirmed architectural or product choices
+   - **Fact (`fact`)**: verified constraints, stack details, and root causes
+   - **Open (`open_task`)**: remaining next steps and TODOs
 3. **Inspect & Chat with Auto-Failover**: Explore your memory nodes inside an interactive 3D constellation, or chat directly through an ordered provider failover chain (`Gemini 4 Hydrogen` -> `Gemini 3.1 Flash Lite` -> `Local LLM` -> `OpenAI` -> `Claude`). If a provider fails or hits `429`, Continuum automatically routes to the next ready provider in real time.
-4. **Handoff Anywhere**: Compile all active memory nodes into a compact prompt packet tailored for **Claude Web (XML)**, **ChatGPT (Markdown)**, **Gemini (Markdown)**, or **Universal (Plain Text)**—ready to paste into any free or paid web chat.
+4. **Handoff Anywhere**: Compile all active memory nodes into a compact prompt packet tailored for **Claude Web (XML)**, **ChatGPT (Markdown)**, **Gemini (Markdown)**, or **Universal (Plain Text)**, ready to paste into any free or paid web chat.
 
 ---
 
@@ -74,12 +76,13 @@ flowchart LR
 ## Quick Start
 
 ### 1. Prerequisites
+
 - **Node.js 18+** (recommended Node 20+) and **npm**
 
 ### 2. Install & Run (Works Without API Keys)
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/WIZARDOF-OZ/Continnum.git
 cd continuum
 npm install
 cp .env.example .env
@@ -88,7 +91,7 @@ npm run dev
 
 Open **http://localhost:3000** in your browser.
 
-> **No API key configured?** Click **Load Sample** in the **Import** tab, switch synthesis mode to **Local Extractor** inside the **Memory** tab (or click **Synthesize** directly—Continuum falls back cleanly), then inspect the 3D constellation and copy your compiled brief from **Handoff**.
+> **No API key configured?** Click **Load Sample** in the **Import** tab, switch synthesis mode to **Local Extractor** inside the **Memory** tab (or click **Synthesize** directly; Continuum falls back cleanly), then inspect the 3D constellation and copy your compiled brief from **Handoff**.
 
 ### 3. Production Build & Test
 
@@ -129,22 +132,23 @@ Then visit `http://<your-computer-local-ip>:3000` on your phone browser. Continu
 
 Copy `.env.example` to `.env` (never commit `.env` to Git):
 
-| Variable | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `GEMINI_API_KEY` | Optional | — | Enables server-side Gemini synthesis & Gemini chat models |
-| `LOCAL_LLM_BASE_URL` | Optional | — | OpenAI-compatible local server URL (e.g. `http://localhost:11434/v1` for Ollama) |
-| `LOCAL_LLM_MODEL` | Optional | `llama3.2` | Model name sent to your local OpenAI-compatible endpoint |
-| `OPENAI_API_KEY` | Optional | — | Enables optional OpenAI GPT-4o fallback in the chain |
-| `ANTHROPIC_API_KEY` | Optional | — | Enables optional Claude Sonnet fallback in the chain |
-| `PORT` | Optional | `3000` | Port for Express API and frontend server |
-| `HOST` | Optional | `127.0.0.1` | Host interface (`0.0.0.0` for Docker, cloud, or LAN mobile access) |
-| `CORS_ORIGINS` | Optional | — | Comma-separated extra allowed origins when frontend & backend live on separate domains |
+| Variable             | Required | Default     | Description                                                                            |
+| :------------------- | :------- | :---------- | :------------------------------------------------------------------------------------- |
+| `GEMINI_API_KEY`     | Optional | -           | Enables server-side Gemini synthesis & Gemini chat models                              |
+| `LOCAL_LLM_BASE_URL` | Optional | -           | OpenAI-compatible local server URL (e.g. `http://localhost:11434/v1` for Ollama)       |
+| `LOCAL_LLM_MODEL`    | Optional | `llama3.2`  | Model name sent to your local OpenAI-compatible endpoint                               |
+| `OPENAI_API_KEY`     | Optional | -           | Enables optional OpenAI GPT-4o fallback in the chain                                   |
+| `ANTHROPIC_API_KEY`  | Optional | -           | Enables optional Claude Sonnet fallback in the chain                                   |
+| `PORT`               | Optional | `3000`      | Port for Express API and frontend server                                               |
+| `HOST`               | Optional | `127.0.0.1` | Host interface (`0.0.0.0` for Docker, cloud, or LAN mobile access)                     |
+| `CORS_ORIGINS`       | Optional | -           | Comma-separated extra allowed origins when frontend & backend live on separate domains |
 
 ---
 
 ## Deploying to Cloud Hosts (Render, Railway, Fly.io, VPS)
 
 Continuum compiles into a single self-contained Node service:
+
 - **Build Command**: `npm install && npm run build`
 - **Start Command**: `npm start`
 - **Environment**: Set `NODE_ENV=production`, `HOST=0.0.0.0`, and any optional provider keys (`GEMINI_API_KEY`, etc.).
@@ -187,9 +191,9 @@ continuum/
 
 ## Available Scripts
 
-| Command | Purpose |
-| :--- | :--- |
-| `npm run dev` | Starts Express API + Vite HMR middleware in development mode |
-| `npm run build` | Builds frontend chunks into `dist/` |
-| `npm start` | Runs Express in production mode serving `dist/` |
-| `npm test` | Runs automated checks (`tests/verify.mjs`) covering parsers, synthesis, compiler, failover, and live API endpoints |
+| Command         | Purpose                                                                                                            |
+| :-------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`   | Starts Express API + Vite HMR middleware in development mode                                                       |
+| `npm run build` | Builds frontend chunks into `dist/`                                                                                |
+| `npm start`     | Runs Express in production mode serving `dist/`                                                                    |
+| `npm test`      | Runs automated checks (`tests/verify.mjs`) covering parsers, synthesis, compiler, failover, and live API endpoints |
