@@ -150,7 +150,7 @@ export class GeminiClient {
     }
   }
 
-  // ── internals ──────────────────────────────────────────────
+  //   internals                        
 
   #assertAvailable() {
     if (!this.#available) {

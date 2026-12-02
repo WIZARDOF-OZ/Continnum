@@ -43,7 +43,7 @@ const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 60;
 const rateLimitStore = new Map();
 
-// ── global middleware ────────────────────────────────────────
+//   global middleware                     
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -91,13 +91,13 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// ── API routes ───────────────────────────────────────────────
+//   API routes                        ─
 app.use(providersRouter);
 app.use(synthesizeRouter);
 app.use(chatRouter);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
-// ── frontend serving ─────────────────────────────────────────
+//   frontend serving                     ─
 async function configureFrontend() {
   if (IS_PROD) {
     // Serve pre-built Vite output
@@ -126,7 +126,7 @@ async function configureFrontend() {
   }
 }
 
-// ── error-handling middleware ─────────────────────────────────
+//   error-handling middleware                 ─
 // eslint-disable-next-line no-unused-vars
 app.use((err, _req, res, _next) => {
   console.error('[server] Unhandled error:', err);
@@ -139,7 +139,7 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-// ── start ────────────────────────────────────────────────────
+//   start                           
 configureFrontend()
   .then(() => {
     app.listen(PORT, HOST, () => {

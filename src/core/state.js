@@ -31,7 +31,7 @@ export class AppState {
     this.activeTab = this.vault.getActiveTab();
   }
 
-  /* ── Tabs ── */
+  /*   Tabs   */
 
   setActiveTab(tab) {
     this.activeTab = tab;
@@ -39,14 +39,14 @@ export class AppState {
     bus.emit('tab:changed', { tab });
   }
 
-  /* ── Dock ── */
+  /*   Dock   */
 
   toggleDock(forceVisible) {
     this.dockVisible = typeof forceVisible === 'boolean' ? forceVisible : !this.dockVisible;
     bus.emit('dock:toggled', { visible: this.dockVisible });
   }
 
-  /* ── Selection ── */
+  /*   Selection   */
 
   selectNode(id) {
     this.selectedNodeId = id;
@@ -60,7 +60,7 @@ export class AppState {
     bus.emit('memory:selected', { id: null });
   }
 
-  /* ── Threads ── */
+  /*   Threads   */
 
   addThread(thread) {
     this.vault.addThread(thread);
@@ -81,7 +81,7 @@ export class AppState {
     return this.threads.filter((t) => !t.synthesized);
   }
 
-  /* ── Memory Nodes ── */
+  /*   Memory Nodes   */
 
   addMemoryNode(node) {
     this.vault.addMemoryNode(node);
@@ -122,7 +122,7 @@ export class AppState {
     return this.memoryNodes.filter((n) => n.category === category);
   }
 
-  /* ── Chat ── */
+  /*   Chat   */
 
   addChatTurn(turn) {
     this.vault.addChatTurn(turn);
@@ -136,7 +136,7 @@ export class AppState {
     bus.emit('chat:cleared');
   }
 
-  /* ── Providers ── */
+  /*   Providers   */
 
   updateProviderConfig(config) {
     this.vault.updateProviderConfig(config);
@@ -172,20 +172,20 @@ export class AppState {
     this.providerConfig = this.vault.getProviderConfig();
   }
 
-  /* ── Handoff ── */
+  /*   Handoff   */
 
   setHandoffTarget(target) {
     this.handoffTarget = target;
     this.vault.setHandoffTarget(target);
   }
 
-  /* ── Synthesis Status ── */
+  /*   Synthesis Status   */
 
   setSynthesizing(val) {
     this.synthesizing = val;
   }
 
-  /* ── Utilities ── */
+  /*   Utilities   */
 
   /** Rough token estimate (~4 chars/token). */
   getTokenEstimate(text) {

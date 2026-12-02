@@ -195,7 +195,7 @@ export function buildExtensionBundle() {
   };
 }
 
-/* ── Minimal dependency-free ZIP (STORE / method 0) builder ── */
+/*   Minimal dependency-free ZIP (STORE / method 0) builder   */
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);

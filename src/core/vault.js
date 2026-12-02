@@ -16,10 +16,10 @@ function defaults() {
       chain: ['gemini-primary', 'gemini-lite', 'local-llm', 'openai', 'claude'],
       providers: {
         'gemini-primary': { enabled: true, simulateLimit: false, status: 'ready', exhausted: false },
-        'gemini-lite':    { enabled: true, simulateLimit: false, status: 'ready', exhausted: false },
-        'local-llm':      { enabled: true, simulateLimit: false, status: 'unavailable', exhausted: false },
-        'openai':         { enabled: true, simulateLimit: false, status: 'unavailable', exhausted: false },
-        'claude':         { enabled: true, simulateLimit: false, status: 'unavailable', exhausted: false },
+        'gemini-lite': { enabled: true, simulateLimit: false, status: 'ready', exhausted: false },
+        'local-llm': { enabled: true, simulateLimit: false, status: 'unavailable', exhausted: false },
+        'openai': { enabled: true, simulateLimit: false, status: 'unavailable', exhausted: false },
+        'claude': { enabled: true, simulateLimit: false, status: 'unavailable', exhausted: false },
       },
     },
     handoffTarget: 'claude',
@@ -142,7 +142,7 @@ export class Vault {
     }
   }
 
-  /* ── Threads ── */
+  /*   Threads   */
 
   getThreads() {
     return this._data.threads;
@@ -169,7 +169,7 @@ export class Vault {
     }
   }
 
-  /* ── Memory Nodes ── */
+  /*   Memory Nodes   */
 
   getMemoryNodes() {
     return this._data.memoryNodes;
@@ -206,7 +206,7 @@ export class Vault {
     bus.emit('memory:updated', this._data.memoryNodes);
   }
 
-  /* ── Chat Turns ── */
+  /*   Chat Turns   */
 
   getChatTurns() {
     return this._data.chatTurns;
@@ -222,7 +222,7 @@ export class Vault {
     this.save();
   }
 
-  /* ── Provider Config ── */
+  /*   Provider Config   */
 
   getProviderConfig() {
     return this._data.providerConfig;
@@ -241,7 +241,7 @@ export class Vault {
     bus.emit('providers:updated', this._data.providerConfig);
   }
 
-  /* ── Handoff & Selection & Tab ── */
+  /*   Handoff & Selection & Tab   */
 
   getHandoffTarget() {
     return this._data.handoffTarget;
@@ -270,7 +270,7 @@ export class Vault {
     this.save();
   }
 
-  /* ── Full Vault Export / Import / Reset ── */
+  /*   Full Vault Export / Import / Reset   */
 
   exportJSON() {
     const payload = {
