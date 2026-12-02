@@ -17,7 +17,7 @@ router.post('/api/synthesize', async (req, res) => {
   try {
     const { messages, platform } = req.body ?? {};
 
-    // ── validation ──
+    //   validation  
     if (!Array.isArray(messages) || messages.length === 0) {
       return res
         .status(400)
@@ -50,7 +50,7 @@ router.post('/api/synthesize', async (req, res) => {
         .json({ error: 'Gemini client is unavailable (no API key)' });
     }
 
-    // ── synthesize ──
+    //   synthesize  
     const rawNodes = await gemini.synthesize(
       messages,
       platform ?? 'unknown',
