@@ -1,5 +1,5 @@
 /**
- * Continuum — Application Entry & Spatial Event Integration
+ * Application entry point and spatial event integration
  */
 import { bus } from './core/events.js';
 import { Vault } from './core/vault.js';
@@ -17,7 +17,7 @@ function init() {
   const state = new AppState(vault);
   const localExtractor = new LocalRuleExtractor();
 
-  // 1. Mobile Visual Viewport Sync (--vvh) so virtual keyboards never clip chat/import layouts
+  //  Mobile Visual Viewport Sync (--vvh) so virtual keyboards never clip chat/import layouts
   const syncVisualViewport = () => {
     if (window.visualViewport) {
       document.documentElement.style.setProperty('--vvh', `${window.visualViewport.height}px`);
@@ -27,7 +27,7 @@ function init() {
   window.visualViewport?.addEventListener('resize', syncVisualViewport);
   window.visualViewport?.addEventListener('scroll', syncVisualViewport);
 
-  // 2. Mount HUD Panels synchronously first so controls become interactive immediately
+  //  Mount HUD Panels synchronously first so controls become interactive immediately
   const canvas = document.getElementById('scene-canvas');
   const tooltipEl = document.getElementById('scene-tooltip');
   let observatory = null;
@@ -47,7 +47,7 @@ function init() {
   if (panelChat) new ChatConsole({ container: panelChat, state });
   if (panelHandoff) new HandoffPanel({ container: panelHandoff, state, vault });
 
-  // 3. Workspace Rail Toggle, Mobile Sheet Handle & Panel Tabs
+  // Workspace Rail Toggle, Mobile Sheet Handle & Panel Tabs
   const dockEl = document.getElementById('workspace-dock');
   const dockToggleBtn = document.getElementById('dock-toggle');
   const dockHandleBtn = document.getElementById('dock-handle');
@@ -87,7 +87,7 @@ function init() {
   dockToggleBtn?.addEventListener('click', () => state.toggleDock());
   dockHandleBtn?.addEventListener('click', () => syncDockExpanded(!dockExpanded));
 
-  // 4. Bottom-Left 3D Stage Telemetry, Tooltip & Interactive Legend
+  // Bottom-Left 3D Stage Telemetry, Tooltip & Interactive Legend
   const telemetryEl = document.getElementById('stage-telemetry');
   const legendBtns = Array.from(document.querySelectorAll('#stage-legend .legend-chip'));
   let stageFilterCat = 'all';
@@ -149,7 +149,7 @@ function init() {
     });
   }
 
-  // 5. Initial 3D Scene Sync & Bus Subscriptions
+  // Initial 3D Scene Sync & Bus Subscriptions
   function sync3DMemory() {
     observatory?.syncMemory(state.memoryNodes);
     observatory?.selectNode(state.selectedNodeId);
@@ -218,7 +218,7 @@ function init() {
   bus.on('vault:imported', handleVaultSync);
   bus.on('vault:reset', handleVaultSync);
 
-  // 6. Synthesis Orchestration (AI Gemini + Local Fallback)
+  //  Synthesis Orchestration (AI Gemini + Local Fallback)
   bus.on('synthesis:start', async (payload = {}) => {
     if (state.synthesizing) return;
 
@@ -267,7 +267,7 @@ function init() {
             let data = {};
             try {
               data = rawText ? JSON.parse(rawText) : {};
-            } catch {}
+            } catch { }
             if (resp.ok && Array.isArray(data.nodes) && data.nodes.length > 0) {
               extracted = data.nodes;
             } else {
@@ -295,7 +295,7 @@ function init() {
       const plural = addedNodes.length === 1 ? '' : 's';
       if (usedLocalFallback) {
         showToast(
-          `AI unavailable — synthesized ${addedNodes.length} node${plural} using Local Extractor.`,
+          `AI unavailable; synthesized ${addedNodes.length} node${plural} using Local Extractor.`,
           'warning'
         );
       } else {
@@ -312,7 +312,7 @@ function init() {
     }
   });
 
-  // 7. Keyboard Shortcuts (H, 1-4, Esc)
+  //  Keyboard Shortcuts (H, 1-4, Esc)
   window.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     const isTyping =
@@ -341,7 +341,7 @@ function init() {
   syncDockUI(state.dockVisible);
   topBar.syncCounts();
 
-  // 8. Fetch Backend Provider Availability
+  //  Fetch Backend Provider Availability
   function refreshBackendProviders() {
     fetch('/api/providers')
       .then((r) => (r.ok ? r.json() : null))
@@ -361,11 +361,11 @@ function init() {
         }
         state.updateProviderConfig({ providers: updated });
       })
-      .catch(() => {});
+      .catch(() => { });
   }
   refreshBackendProviders();
 
-  // 9. Dynamically Load 3D Observatory after HUD Mount & First Frame
+  // Dynamically Load 3D Observatory after HUD Mount & First Frame
   async function mountObservatory() {
     if (!canvas) return;
     try {
