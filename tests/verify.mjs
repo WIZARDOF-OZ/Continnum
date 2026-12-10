@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
@@ -134,31 +135,51 @@ assert.equal(outcome.failoverTrail[0].status, 'failed');
 assert.equal(outcome.failoverTrail[1].status, 'success');
 
 // 6. Test live Express API & static serving
-const TEST_PORT = '3477';
+async function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      server.close((err) => (err ? reject(err) : resolve(String(port))));
+    });
+  });
+}
+
+const TEST_PORT = await getFreePort();
 const srv = spawn(process.execPath, ['server/index.js', '--prod'], {
   cwd: root,
-  env: { ...process.env, PORT: TEST_PORT, NODE_ENV: 'production' },
+  env: { ...process.env, PORT: TEST_PORT, HOST: '127.0.0.1', NODE_ENV: 'production' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 
-await new Promise((resolve, reject) => {
-  const timer = setTimeout(() => reject(new Error('Server startup timeout')), 8000);
-  srv.stdout.on('data', (d) => {
-    if (d.toString().includes('listening')) {
-      clearTimeout(timer);
-      resolve();
-    }
-  });
-  srv.stderr.on('data', (d) => {
-    const msg = d.toString();
-    if (msg.includes('EADDRINUSE')) {
-      clearTimeout(timer);
-      reject(new Error(msg));
-    }
-  });
-});
-
 try {
+  await new Promise((resolve, reject) => {
+    let stderrLog = '';
+    const timer = setTimeout(
+      () => reject(new Error(`Server startup timeout after 20s${stderrLog ? `: ${stderrLog}` : ''}`)),
+      20000,
+    );
+    srv.stdout.on('data', (d) => {
+      if (d.toString().includes('listening')) {
+        clearTimeout(timer);
+        resolve();
+      }
+    });
+    srv.stderr.on('data', (d) => {
+      stderrLog += d.toString();
+      if (stderrLog.includes('EADDRINUSE')) {
+        clearTimeout(timer);
+        reject(new Error(stderrLog));
+      }
+    });
+    srv.once('exit', (code) => {
+      clearTimeout(timer);
+      reject(new Error(`Server exited early with code ${code}${stderrLog ? `: ${stderrLog}` : ''}`));
+    });
+  });
+
   const baseUrl = `http://127.0.0.1:${TEST_PORT}`;
 
   const htmlRes = await fetch(`${baseUrl}/`);
