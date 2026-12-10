@@ -126,8 +126,7 @@ async function configureFrontend() {
   }
 }
 
-//   error-handling middleware                 ─
-// eslint-disable-next-line no-unused-vars
+//   error-handling middleware
 app.use((err, _req, res, _next) => {
   console.error('[server] Unhandled error:', err);
   const rawStatus = Number.isInteger(err?.status) ? err.status : 500;

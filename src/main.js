@@ -267,7 +267,9 @@ function init() {
             let data = {};
             try {
               data = rawText ? JSON.parse(rawText) : {};
-            } catch { }
+            } catch {
+              /* Non-JSON response body; fall back to local extraction */
+            }
             if (resp.ok && Array.isArray(data.nodes) && data.nodes.length > 0) {
               extracted = data.nodes;
             } else {

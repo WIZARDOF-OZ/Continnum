@@ -45,7 +45,7 @@ export class HandoffCompiler {
     const groups = groupByCategory(memoryNodes);
     const normalizedTarget = String(target || 'universal').toLowerCase();
 
-    let packet = '';
+    let packet;
 
     if (normalizedTarget === 'claude-web' || normalizedTarget === 'claude') {
       packet = this._compileClaudeXml(groups, threadTitle);

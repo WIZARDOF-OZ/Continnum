@@ -410,7 +410,9 @@ export class ChatConsole {
       let data = {};
       try {
         data = rawText ? JSON.parse(rawText) : {};
-      } catch {}
+      } catch {
+        /* Non-JSON response body; fall through using HTTP status */
+      }
 
       if (Array.isArray(data.failoverTrail) && data.failoverTrail.length) {
         bus.emit('chat:failover', { trail: data.failoverTrail });
