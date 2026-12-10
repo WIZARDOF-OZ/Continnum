@@ -104,8 +104,11 @@ async function configureFrontend() {
     const distPath = resolve(__dirname, '..', 'dist');
     app.use(express.static(distPath));
 
-    // SPA fallback — let the client router handle unknown paths
-    app.get('*', (_req, res) => {
+    // SPA fallback — compatible with both Express 4 and Express 5
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        return next();
+      }
       res.sendFile(resolve(distPath, 'index.html'));
     });
   } else {
