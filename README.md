@@ -181,11 +181,29 @@ continuum/
 │       └── theme.css            # Layered CSS architecture, hairline UI tokens & responsive rules
 ├── tests/
 │   └── verify.mjs               # Automated parser, extractor, compiler, failover & API tests
+├── .github/
+│   ├── dependabot.yml           # Weekly automated npm & GitHub Actions dependency updates
+│   └── workflows/
+│       ├── ci.yml               # Lint, Vite production build, test suite & audit checks
+│       ├── codeql.yml           # CodeQL static security analysis (JavaScript/TypeScript)
+│       └── dependency-review.yml # PR dependency vulnerability gate
+├── .husky/                      # Local Git pre-commit (lint-staged) & commit-msg (commitlint) hooks
+├── commitlint.config.js         # Conventional Commits enforcement rule
+├── eslint.config.js             # ESLint 10 flat configuration for Node & browser modules
 ├── .env.example                 # Safe environment variable template
 ├── .gitignore                   # Excludes node_modules, dist, .env secrets, media & OS artifacts
-├── package.json                 # Dependencies & npm scripts (dev, build, start, test)
+├── package.json                 # Dependencies, lint-staged config & scripts
 └── vite.config.js               # Canonical path resolution + Three.js chunk code-splitting
 ```
+
+---
+
+## Git Automation & Security Checks
+
+- **GitHub Actions CI (`.github/workflows/ci.yml`)**: Runs `npm ci`, `npm run lint`, `npm run build`, `npm test`, and high-severity production dependency audits (`npm audit --omit=dev --audit-level=high`) on pushes and pull requests to `main`.
+- **CodeQL Analysis (`.github/workflows/codeql.yml`)**: Scans JavaScript modules with `github/codeql-action@v4` (`security-extended` queries) on pushes, pull requests, weekly schedule, and manual dispatch.
+- **PR Dependency Review & Dependabot (`.github/workflows/dependency-review.yml`, `.github/dependabot.yml`)**: Flags vulnerable dependencies on pull requests and opens weekly npm / Actions dependency updates.
+- **Local Git Hooks (`.husky/`, `lint-staged`, `commitlint`)**: Pre-commit runs ESLint (`--max-warnings=0`) on staged JS/MJS files; commit-msg enforces Conventional Commit formatting.
 
 ---
 
@@ -196,4 +214,7 @@ continuum/
 | `npm run dev`   | Starts Express API + Vite HMR middleware in development mode                                                       |
 | `npm run build` | Builds frontend chunks into `dist/`                                                                                |
 | `npm start`     | Runs Express in production mode serving `dist/`                                                                    |
+| `npm run lint`  | Runs ESLint (`--max-warnings=0`) across all Node, test, and browser files                                          |
+| `npm run lint:fix` | Auto-fixes formatting/lint rules where supported                                                                |
 | `npm test`      | Runs automated checks (`tests/verify.mjs`) covering parsers, synthesis, compiler, failover, and live API endpoints |
+| `npm run verify` | Runs `lint`, `build`, and `test` sequentially                                                                     |
