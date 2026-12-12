@@ -187,8 +187,14 @@ try {
   const html = await htmlRes.text();
   assert.ok(html.includes('Continuum'));
 
+  // SPA fallback route (non-static path) should emit RateLimit-Policy header
+  const spaFallbackRes = await fetch(`${baseUrl}/memory`);
+  assert.equal(spaFallbackRes.status, 200);
+  assert.ok(spaFallbackRes.headers.get('ratelimit-policy'), 'SPA fallback should emit RateLimit-Policy header');
+
   const provRes = await fetch(`${baseUrl}/api/providers`);
   assert.equal(provRes.status, 200);
+  assert.ok(provRes.headers.get('ratelimit-policy'), '/api routes should emit RateLimit-Policy header');
   const provJson = await provRes.json();
   assert.equal(provJson.providers.length, 5);
   assert.ok(provJson.providers.every((p) => !('GEMINI_API_KEY' in p)));

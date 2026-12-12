@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -39,9 +40,20 @@ function isSameHostOrigin(origin, hostHeader) {
   }
 }
 
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 60;
-const rateLimitStore = new Map();
+const apiLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 60,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many requests' },
+});
+
+const spaLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 120,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+});
 
 //   global middleware                     
 app.use((_req, res, next) => {
@@ -67,29 +79,7 @@ app.use(
 );
 app.use(express.json({ limit: '2mb' }));
 
-app.use('/api', (req, res, next) => {
-  const now = Date.now();
-  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
-  let entry = rateLimitStore.get(ip);
-  if (!entry || now >= entry.resetAt) {
-    entry = { count: 0, resetAt: now + RATE_LIMIT_WINDOW_MS };
-    rateLimitStore.set(ip, entry);
-  }
-  entry.count += 1;
-
-  if (rateLimitStore.size > 10_000) {
-    for (const [key, val] of rateLimitStore) {
-      if (now >= val.resetAt) rateLimitStore.delete(key);
-    }
-  }
-
-  if (entry.count > RATE_LIMIT_MAX) {
-    const retryAfter = Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
-    res.setHeader('Retry-After', String(retryAfter));
-    return res.status(429).json({ error: 'Too many requests' });
-  }
-  next();
-});
+app.use('/api', apiLimiter);
 
 //   API routes                        ─
 app.use(providersRouter);
@@ -104,8 +94,8 @@ async function configureFrontend() {
     const distPath = resolve(__dirname, '..', 'dist');
     app.use(express.static(distPath));
 
-    // SPA fallback — compatible with both Express 4 and Express 5
-    app.use((req, res, next) => {
+    // SPA fallback — rate-limited & compatible with both Express 4 and Express 5
+    app.use(spaLimiter, (req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         return next();
       }
